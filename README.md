@@ -14,7 +14,10 @@ being set in the program's environment):
 2. Takes the command line args passed to it and uses it to invoke a command
    in a subprocess (passing along the environment with the START value set).
 3. Prints how long it takes to start the subprocess (without waiting for it
-   to complete), in the format "spawn %.6f secs"
+   to complete), in the format "spawn %.6f secs". stdin, stdout, and stderr
+   should be passed unmodified to the subprocess, so the subprocess can
+   be interactive (if so desired) and any output should be passed through
+   transparently back to the terminal.
 4. Waits for the subprocess to complete.
 5. Prints how long the subprocess took to execute, in the format
    "total %.6f secs".
